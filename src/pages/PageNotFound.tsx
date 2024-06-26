@@ -10,7 +10,7 @@ export const PageNotFound = () => {
         className="mt-9 text-black underline bg-blue p-3 text-sm px-8 rounded-xl "
         to="/"
       >
-        {"Click to got to to home page"}
+        Return to home page
       </Link>
     </div>
   );
