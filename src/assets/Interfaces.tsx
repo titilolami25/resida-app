@@ -46,7 +46,7 @@ export interface InputFieldInterface {
   type: string;
   name: string;
   className?: string;
-  handleChange: () => void;
+  handleChange: (params: React.ChangeEvent<HTMLInputElement>) => void;
   value: string;
   placeholder?: string;
 }
