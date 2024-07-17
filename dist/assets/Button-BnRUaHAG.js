@@ -1,0 +1,1 @@
+import{u as l,j as a}from"./index-C2rhLwaY.js";const i=({text:o,navigateTo:t,className:s,scrollTo:r,icon:n})=>{const u=l();return a.jsxs("button",{onClick:()=>{var e;t?u(`/${t}`):(e=document.querySelector(`#${r}`))==null||e.scrollIntoView({behavior:"smooth"})},className:`${s} p-2 text-sm px-6 rounded-t-xl rounded-br-xl`,children:[o,n]})};export{i as B};
