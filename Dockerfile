@@ -1,26 +1,58 @@
 
 
+# FROM node:18-alpine
+
+# # Set working directory
+# WORKDIR /app
+
+# ARG REACT_APP_API_URL
+
+# ENV REACT_APP_API_URL=$REACT_APP_API_URL
+
+# # Copy package files
+# COPY package*.json ./
+
+# # Install dependencies
+# RUN npm install 
+
+# # Copy application files
+# COPY . .
+# EXPOSE 8080
+
+# # Build the application
+# RUN npm run build
+
+# # Set the command to run the application
+# CMD ["npm", "start"]
+
+
+# Use the official Node.js 18 image as the base image
 FROM node:18-alpine
 
-# Set working directory
+# Set the working directory
 WORKDIR /app
 
-ARG REACT_APP_API_URL
+# Set the environment variable
+ARG VITE_API_URL
+ENV VITE_API_URL=$VITE_API_URL
 
-ENV REACT_APP_API_URL=$REACT_APP_API_URL
-
-# Copy package files
+# Copy package.json and package-lock.json
 COPY package*.json ./
 
 # Install dependencies
-RUN yarn 
+RUN npm install
 
-# Copy application files
+# Copy the rest of the application files
 COPY . .
-EXPOSE 8080
+
+# Expose the port Vite runs on (typically 3000 for development)
+EXPOSE 3000
 
 # Build the application
-RUN yarn build
+RUN npm run build
+
+# Use a lightweight web server to serve the built files (e.g., serve)
+RUN npm install -g serve
 
 # Set the command to run the application
-CMD ["yarn", "start"]
+CMD ["serve", "-s", "dist"]
